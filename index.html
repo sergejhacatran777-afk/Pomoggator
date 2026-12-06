@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Помогатор — личный помощник для задач, привычек, заметок и бюджета.">
+  <title>Помогатор — личный помощник</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Помогатор, главная">✦ Помогатор</a>
+      <p class="menu-caption">МЕНЮ</p>
+      <nav class="navigation" aria-label="Основная навигация">
+        <button class="nav-link active" data-page="home">⌂ <span>Главная</span></button>
+        <button class="nav-link" data-page="tasks">☑ <span>Мои задачи</span></button>
+        <button class="nav-link" data-page="finance">◈ <span>Финансы</span></button>
+        <button class="nav-link" data-page="habits">✧ <span>Привычки</span></button>
+        <button class="nav-link" data-page="notes">▤ <span>Заметки</span></button>
+        <button class="nav-link" data-page="calculator">⊞ <span>Калькулятор</span></button>
+      </nav>
+      <div class="sidebar-tip">
+        <span class="tip-icon">💡</span>
+        <strong>Совет дня</strong>
+        <p id="sidebarTip">Начинай с маленьких шагов!</p>
+      </div>
+      <p class="sidebar-foot">Твой помощник каждый день</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="date" id="todayDate"></p>
+          <h1 id="pageTitle">Добро пожаловать! 👋</h1>
+          <p class="subtitle" id="pageSubtitle">Всё важное — в одном месте</p>
+        </div>
+        <div class="profile">👤 <span>Мой кабинет</span></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="stats-grid">
+          <article class="card stat-card"><div class="stat-icon purple">☑</div><p class="stat-label">Выполнено задач</p><strong class="stat-number" id="homeTasks">0</strong><span class="muted">Всего отмечено</span></article>
+          <article class="card stat-card"><div class="stat-icon green">◈</div><p class="stat-label">Баланс</p><strong class="stat-number" id="homeBalance">0 ₽</strong><span class="muted">Доходы минус расходы</span></article>
+          <article class="card stat-card"><div class="stat-icon orange">✧</div><p class="stat-label">Привычки сегодня</p><strong class="stat-number" id="homeHabits">0%</strong><span class="muted">Твой ежедневный прогресс</span></article>
+        </div>
+        <div class="content-grid">
+          <article class="card">
+            <div class="card-heading"><h2>Мои задачи</h2><button class="text-button" data-go="tasks">Все задачи →</button></div>
+            <div id="homeTaskList" class="list"></div>
+          </article>
+          <article class="card daily-tip">
+            <span class="big-emoji">🌱</span><h2>Совет дня</h2>
+            <p id="mainTip">Начни с малого!</p>
+            <p class="muted">Даже небольшое действие приближает тебя к цели. Не обязательно делать всё сразу.</p>
+          </article>
+        </div>
+        <article class="card progress-card">
+          <div class="card-heading"><h2>Прогресс задач</h2><strong id="progressText">0%</strong></div>
+          <div class="progress"><div id="homeProgress"></div></div>
+          <p class="muted">Доля выполненных задач от общего количества</p>
+        </article>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <article class="card">
+          <h2>➕ Добавить задачу</h2>
+          <form id="taskForm" class="form-row">
+            <input id="taskInput" type="text" placeholder="Например: сделать домашнее задание" maxlength="120" required>
+            <select id="taskPriority" aria-label="Приоритет"><option>Обычный</option><option>Важный</option><option>Срочный</option></select>
+            <button class="primary-button" type="submit">Добавить</button>
+          </form>
+        </article>
+        <article class="card section-card">
+          <div class="card-heading"><h2>📋 Список задач</h2><span class="pill" id="taskCount">0</span></div>
+          <div id="taskList" class="list"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="stats-grid">
+          <article class="card finance-stat"><p class="muted">Доходы</p><strong class="stat-number positive" id="incomeTotal">0 ₽</strong></article>
+          <article class="card finance-stat"><p class="muted">Расходы</p><strong class="stat-number negative" id="expenseTotal">0 ₽</strong></article>
+          <article class="card finance-stat"><p class="muted">Баланс</p><strong class="stat-number" id="financeBalance">0 ₽</strong></article>
+        </div>
+        <article class="card section-card">
+          <h2>Добавить операцию</h2>
+          <form id="moneyForm" class="form-row">
+            <select id="moneyType" aria-label="Тип операции"><option value="expense">Расход</option><option value="income">Доход</option></select>
+            <input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="Сумма" required>
+            <input id="moneyDesc" type="text" placeholder="Описание" maxlength="80" required>
+            <button class="primary-button" type="submit">Добавить</button>
+          </form>
+        </article>
+        <article class="card section-card"><h2>Последние операции</h2><div id="moneyList" class="list"></div></article>
+      </section>
+
+      <section class="page" id="page-habits">
+        <article class="card">
+          <h2>➕ Новая привычка</h2>
+          <form id="habitForm" class="form-row">
+            <input id="habitInput" type="text" placeholder="Например: читать 20 минут" maxlength="100" required>
+            <button class="primary-button" type="submit">Добавить</button>
+          </form>
+        </article>
+        <article class="card section-card"><h2>🌱 Мои привычки</h2><p class="muted">Отмечай привычки, которые выполнил сегодня.</p><div id="habitList" class="list"></div></article>
+        <article class="card section-card"><div class="card-heading"><h2>Твой результат за сегодня</h2><strong id="habitProgressText">0%</strong></div><div class="progress"><div id="habitProgress"></div></div></article>
+      </section>
+
+      <section class="page" id="page-notes">
+        <article class="card">
+          <h2>✍️ Новая заметка</h2>
+          <form id="noteForm">
+            <input id="noteTitle" type="text" placeholder="Название заметки" maxlength="100" required>
+            <textarea id="noteText" rows="4" placeholder="Напиши что-нибудь важное..." required></textarea>
+            <button class="primary-button" type="submit">Сохранить заметку</button>
+          </form>
+        </article>
+        <article class="card section-card"><h2>Мои заметки</h2><div id="noteList" class="notes-grid"></div></article>
+      </section>
+
+      <section class="page" id="page-calculator">
+        <article class="card calculator-card">
+          <h2>⊞ Калькулятор</h2>
+          <output id="calcDisplay" class="calc-display" aria-live="polite">0</output>
+          <div class="calculator-keys" id="calcKeys">
+            <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/" class="operator">÷</button>
+            <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*" class="operator">×</button>
+            <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-" class="operator">−</button>
+            <button data-key="0">0</button><button data-key=".">.</button><button data-key="clear" class="operator">C</button><button data-key="+" class="operator">+</button>
+            <button data-key="(">(</button><button data-key=")">)</button><button data-key="back">⌫</button><button data-key="=" class="equals">=</button>
+          </div>
+          <p class="muted">Поддерживаются основные арифметические операции и скобки.</p>
+        </article>
+      </section>
+
+      <footer class="footer">© <span id="year"></span> Помогатор · Сделано для удобной жизни</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <button class="active" data-page="home">⌂<span>Главная</span></button>
+    <button data-page="tasks">☑<span>Задачи</span></button>
+    <button data-page="finance">◈<span>Финансы</span></button>
+    <button data-page="habits">✧<span>Привычки</span></button>
+    <button data-page="notes">▤<span>Заметки</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
